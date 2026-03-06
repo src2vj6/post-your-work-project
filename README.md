@@ -2,14 +2,25 @@
 
 This project analyzes bike share usage data from major US cities including New York City, Chicago, and Washington DC. It provides insights into ridership patterns, popular times, and user statistics to help understand bike share system behavior.
 
-## Information about how to use your project
+## Installation and Usage
 
-This could include:
+1. Clone the repository to your local machine:
+   ```bash
+   git clone https://github.com/src2vj6/post-your-work-project.git
+   cd post-your-work-project
+   ```
 
-- Step-by-step instructions for installing or setting up your project.
-- Any software dependencies that need to be installed.
-- Instructions and examples for how to use your project, including any helpful code snippets.
-- Common issues and troubleshooting tips
+2. Install Python 3.x if you don't have it already.
+
+3. Install the required dependencies:
+   ```bash
+   pip install pandas numpy
+   ```
+
+4. Run the bikeshare.py script:
+   ```bash
+   python bikeshare.py
+   ```
 
 ## Contribution guidelines
 
