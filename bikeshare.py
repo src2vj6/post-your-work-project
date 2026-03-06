@@ -5,6 +5,37 @@ CITY_DATA = { 'chicago': 'chicago.csv',
               'new york city': 'new_york_city.csv',
               'washington': 'washington.csv' }
 
+def get_valid_input(prompt, valid_options, error_message):
+    """
+    Gets valid input from user based on specified options.
+    
+    Args:
+        (str) prompt - the message to display to the user
+        (list) valid_options - list of acceptable responses
+        (str) error_message - message to display on invalid input
+    
+    Returns:
+        (str) user input that is in valid_options
+    """
+    while True:
+        user_input = input(prompt).lower()
+        if user_input in valid_options:
+            return user_input
+        else:
+            print(error_message)
+
+def validate_yes_no(prompt):
+    """
+    Gets a yes or no response from the user.
+    
+    Args:
+        (str) prompt - the message to display to the user
+    
+    Returns:
+        (str) 'yes' or 'no'
+    """
+    return get_valid_input(prompt, ['yes', 'no'], 'Invalid input. Please enter "yes" or "no".')
+
 def get_filters():
     """
     Asks user to specify a city, month, and day to analyze.
@@ -15,31 +46,29 @@ def get_filters():
         (str) day - name of the day of week to filter by, or "all" to apply no day filter
     """
     print('Hello! Let\'s explore some US bikeshare data!')
-    # get user input for city (chicago, new york city, washington). HINT: Use a while loop to handle invalid inputs
-    while True:
-        city = input('\nWhich city would you like to filter by? Chicago, New York City, or Washington?\n').lower()
-        if city in CITY_DATA:
-            break
-        else:
-            print('Invalid input. Please enter a valid city name.')
+    
+    # get user input for city (chicago, new york city, washington)
+    city = get_valid_input(
+        '\nWhich city would you like to filter by? Chicago, New York City, or Washington?\n',
+        list(CITY_DATA.keys()),
+        'Invalid input. Please enter a valid city name.'
+    )
 
     # get user input for month (all, january, february, ... , june)
     months = ['january', 'february', 'march', 'april', 'may', 'june', 'all']
-    while True:
-        month = input('\nWhich month would you like to filter by? Or type "all" to apply no month filter?\n').lower()
-        if month in months:
-            break
-        else:
-            print('Invalid input. Please enter a valid month.')
+    month = get_valid_input(
+        '\nWhich month would you like to filter by? Or type "all" to apply no month filter?\n',
+        months,
+        'Invalid input. Please enter a valid month.'
+    )
 
     # get user input for day of week (all, monday, tuesday, ... sunday)
     days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday', 'all']
-    while True:
-        day = input('\nWhich day would you like to filter by? Or type "all" to apply no day filter?\n').lower()
-        if day in days:
-            break
-        else:
-            print('Invalid input. Please enter a valid day.')
+    day = get_valid_input(
+        '\nWhich day would you like to filter by? Or type "all" to apply no day filter?\n',
+        days,
+        'Invalid input. Please enter a valid day.'
+    )
 
     print('-'*40)
     return city, month, day
@@ -176,12 +205,7 @@ def display_raw_data(df):
 
     chunk_size = 5
     
-    while True:
-        answer = input(f'\nWould you like to see {chunk_size} lines of raw data? Enter yes or no.\n').lower()
-        if answer in ['yes', 'no']:
-            break
-        else:
-            print('Invalid input. Please enter "yes" or "no".')
+    answer = validate_yes_no(f'\nWould you like to see {chunk_size} lines of raw data? Enter yes or no.\n')
     
     if answer != 'yes':
         return
@@ -196,12 +220,7 @@ def display_raw_data(df):
             print('\nNo more raw data to display.')
             break
 
-        while True:
-            answer = input(f'\nWould you like to see more data? Enter yes or no.\n').lower()
-            if answer in ['yes', 'no']:
-                break
-            else:
-                print('Invalid input. Please enter "yes" or "no".')
+        answer = validate_yes_no(f'\nWould you like to see more data? Enter yes or no.\n')
         
         if answer != 'yes':
             break
@@ -218,12 +237,7 @@ def main():
 
         display_raw_data(df)
 
-        while True:
-            restart = input('\nWould you like to restart? Enter yes or no.\n').lower()
-            if restart in ['yes', 'no']:
-                break
-            else:
-                print('Invalid input. Please enter "yes" or "no".')
+        restart = validate_yes_no('\nWould you like to restart? Enter yes or no.\n')
         
         if restart != 'yes':
             break
