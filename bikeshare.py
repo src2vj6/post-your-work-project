@@ -24,6 +24,18 @@ def get_valid_input(prompt, valid_options, error_message):
         else:
             print(error_message)
 
+def validate_yes_no(prompt):
+    """
+    Gets a yes or no response from the user.
+    
+    Args:
+        (str) prompt - the message to display to the user
+    
+    Returns:
+        (str) 'yes' or 'no'
+    """
+    return get_valid_input(prompt, ['yes', 'no'], 'Invalid input. Please enter "yes" or "no".')
+
 def get_filters():
     """
     Asks user to specify a city, month, and day to analyze.
@@ -193,11 +205,7 @@ def display_raw_data(df):
 
     chunk_size = 5
     
-    answer = get_valid_input(
-        f'\nWould you like to see {chunk_size} lines of raw data? Enter yes or no.\n',
-        ['yes', 'no'],
-        'Invalid input. Please enter "yes" or "no".'
-    )
+    answer = validate_yes_no(f'\nWould you like to see {chunk_size} lines of raw data? Enter yes or no.\n')
     
     if answer != 'yes':
         return
@@ -212,11 +220,7 @@ def display_raw_data(df):
             print('\nNo more raw data to display.')
             break
 
-        answer = get_valid_input(
-            f'\nWould you like to see more data? Enter yes or no.\n',
-            ['yes', 'no'],
-            'Invalid input. Please enter "yes" or "no".'
-        )
+        answer = validate_yes_no(f'\nWould you like to see more data? Enter yes or no.\n')
         
         if answer != 'yes':
             break
@@ -233,11 +237,7 @@ def main():
 
         display_raw_data(df)
 
-        restart = get_valid_input(
-            '\nWould you like to restart? Enter yes or no.\n',
-            ['yes', 'no'],
-            'Invalid input. Please enter "yes" or "no".'
-        )
+        restart = validate_yes_no('\nWould you like to restart? Enter yes or no.\n')
         
         if restart != 'yes':
             break
