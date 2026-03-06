@@ -3,7 +3,7 @@
 
 # Bike share
 
-Describe what your project is about and what it does
+This project analyzes bike share usage data from major US cities including New York City, Chicago, and Washington DC. It provides insights into ridership patterns, popular times, and user statistics to help understand bike share system behavior.
 
 ## Information about how to use your project
 
