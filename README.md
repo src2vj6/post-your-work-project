@@ -1,6 +1,3 @@
->**Note**: Please **fork** this Udacity repository so you have a **remote** repository in **your** GitHub account. Then you can clone the remote repository to your local machine. Later, as a part of the project, you will push your changes to the remote repository in your GitHub account.
-
-
 # Bike share
 
 This project analyzes bike share usage data from major US cities including New York City, Chicago, and Washington DC. It provides insights into ridership patterns, popular times, and user statistics to help understand bike share system behavior.
